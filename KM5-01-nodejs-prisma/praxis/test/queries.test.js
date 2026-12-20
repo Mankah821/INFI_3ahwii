@@ -7,6 +7,7 @@ import {
   kuenstlerMitUndOhneLabel,
   labelPaare,
   langeSongs,
+  songsProPlaylist,
   topKuenstler,
   volleLabels,
 } from "../src/queries.js";
@@ -45,4 +46,13 @@ test("Label-Paare (Self-JOIN) findet Nova/Pixel", async () => {
 test("WHERE+HAVING: Nova und Pixel haben je 2+ Songs über 200 s", async () => {
   const lang = await langeSongs();
   assert.deepEqual(lang.map((l) => l.name).sort(), ["Nova", "Pixel"]);
+});
+
+test("Songs pro Playlist liefert die richtige Anzahl", async () => {
+  const playlists = await songsProPlaylist();
+
+  assert.deepEqual(playlists, [
+    { name: "Favoriten", anzahl: 2 },
+    { name: "Training", anzahl: 3 },
+  ]);
 });
